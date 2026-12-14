@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELECTO — Temukan proyek di Elysium</title>
+<meta name="description" content="Direktori komunitas untuk menemukan proyek di ekosistem Montra/Elysium.">
+<link rel="icon" href="logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Sora:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top"><img src="logo.svg" alt="" width="34" height="34">ELECTO</a>
+  <button id="menuBtn" class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links">
+    <a href="#explore" data-view="all">Explore</a>
+    <a href="#categories">Categories</a>
+    <a href="#explore" data-view="watch">Watchlist (<span id="watchCount">0</span>)</a>
+    <a href="#submit">Submit Project</a>
+    <button id="searchBtn" class="btn dark">Search</button>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero">
+    <img class="float" src="logo.svg" alt="ELECTO" width="84" height="84">
+    <h1>Discover the Elysium Ecosystem.</h1>
+    <p>Explore projects, communities, and tools building on Elysium.</p>
+    <input id="search" type="search" placeholder="Search projects, tokens, contract addresses…" aria-label="Search projects">
+    <dl class="stats">
+      <div><dt>Total Projects</dt><dd id="sTotal">0</dd></div>
+      <div><dt>Categories</dt><dd id="sCat">0</dd></div>
+      <div><dt>Community Submissions</dt><dd id="sSub">0</dd></div>
+    </dl>
+    <span class="tag">DEMO DATA</span>
+  </section>
+  <section id="categories">
+    <h2>Categories</h2>
+    <div id="cats" class="cats"></div>
+  </section>
+  <section id="explore">
+    <h2 id="exploreTitle">Explore Projects</h2>
+    <div class="bar">
+      <div id="filters" class="filters"></div>
+      <select id="sort" aria-label="Sort projects">
+        <option value="az">Name A–Z</option><option value="za">Name Z–A</option><option value="new">Recently updated</option>
+      </select>
+    </div>
+    <p id="status" class="note" role="status">Loading projects…</p>
+    <div id="grid" class="grid"></div>
+  </section>
+  <section id="submit">
+    <h2>Submit Project</h2>
+    <p class="note">Submissions are saved only in this browser. They are not sent to ELECTO or published.</p>
+    <form id="form" class="panel">
+      <label>Project Name<input name="name" required maxlength="60"></label>
+      <label>Ticker<input name="ticker" maxlength="12"></label>
+      <label class="wide">Description<textarea name="description" required maxlength="600" rows="4"></textarea></label>
+      <label>Category<select name="category"><option>Tools</option><option>Community</option><option>Tokens</option></select></label>
+      <label>Contract Address<input name="contract" pattern="0x[a-fA-F0-9]{40}" title="0x followed by 40 hex characters"></label>
+      <label>Website<input name="website" type="url" pattern="https://.*" placeholder="https://"></label>
+      <label>Documentation<input name="docs" type="url" pattern="https://.*"></label>
+      <label>GitHub<input name="github" type="url" pattern="https://.*"></label>
+      <label>X / Twitter<input name="x" type="url" pattern="https://.*"></label>
+      <label>Telegram<input name="telegram" type="url" pattern="https://.*"></label>
+      <p class="wide note">Never enter a seed phrase or private key.</p>
+      <button class="btn dark wide">Submit for review</button>
+      <p id="formMsg" class="wide" role="status"></p>
+    </form>
+    <div id="subs" class="grid"></div>
+  </section>
+  <section id="about">
+    <h2>About</h2>
+    <p>ELECTO is a community directory for discovering projects in the Montra/Elysium ecosystem. It does not offer trading, wallet connections, or token sales. A listing is not an endorsement or a security check.</p>
+  </section>
+</main>
+<footer>
+  <strong>ELECTO</strong><p>Discover. Explore. Connect.</p>
+  <p><a href="#explore">Explore</a> <a href="#submit">Submit Project</a> <a href="#about">About</a> <a href="#disclaimer">Disclaimer</a></p>
+  <p id="disclaimer" class="note">ELECTO is an independent information directory. Project information is provided for discovery purposes only and does not constitute financial advice.</p>
+</footer>
+<dialog id="modal" aria-label="Project detail"></dialog>
+<script src="script.js"></script>
+</body>
+</html>
